@@ -973,11 +973,6 @@ main{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
 
 /* Sichern/Laden + Willkommen */
 .hbt{display:flex;gap:10px;flex-wrap:wrap;align-self:flex-end}
-.welc{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 18px;padding:18px 20px;border-radius:var(--r-card);background:linear-gradient(135deg,rgba(181,244,93,.14),rgba(141,220,114,.05));border:1px solid rgba(181,244,93,.35)}
-.welc[hidden]{display:none}
-.welc b{font:700 17px var(--f-head);color:var(--c-tx)}.welc p{margin:4px 0 0;color:var(--c-tx2);font-size:14px;max-width:560px}
-.wbt{display:flex;gap:10px;flex-wrap:wrap}
-html body #wload{background:var(--gr-acc)!important;color:var(--c-acc-ink)!important;border:0!important}
 #daten.flash{animation:iodf 1.6s var(--ease)}
 @keyframes iodf{0%,40%{box-shadow:0 0 0 2px var(--c-acc);border-radius:12px}100%{box-shadow:0 0 0 0 transparent}}
 @media(max-width:560px){.hbt{width:100%}.hbt .btn{flex:1}}
@@ -1017,7 +1012,6 @@ html body .mc>.grid>.card,html body .side>.card,html body .kpi>.card{margin:0!im
 <nav><div class="in"><b>Finanz<i>·</i>Cockpit</b><div class="lk"><a href="#uebersicht">Übersicht</a><a href="#kategorien">Kategorien</a><a href="#zahlen">Meine Zahlen</a><a href="#abos">Abos &amp; Kredite</a><a href="#kalender">Kalender</a><a href="#rechnungen">Rechnungen</a><a href="#wunsch">Wunschliste</a><a href="#prognose">Prognose</a></div><span id="st">Lädt…</span></div></nav>
 <main><div class="in">
 <header class="hero" id="uebersicht"><div class="ht"><div><span class="eb"><i></i><span id="heb">Finanz-Cockpit</span></span><h1>Mein <span>Geld</span></h1><p class="sub">Alles auf einen Blick: was reinkommt, was rausgeht und wo du am Monatsende stehst.</p></div><button class="btn" id="undo" disabled>Rückgängig</button></div>
-<div class="welc" id="welc" hidden><div><b>Willkommen in deiner App</b><p>Hol deine Zahlen aus dem Cockpit: Dort ganz unten bei „Datensicherung“ auf „Als Datei sichern“ tippen und die Datei hier laden.</p></div><div class="wbt"><button class="btn pri" id="wload" type="button">Datei laden</button><button class="btn" id="wpaste" type="button">Text einfügen</button></div></div>
 <div class="hs"><a href="#zahlen"><span>Kontostand heute</span><b id="h1">0 €</b><small>Girokonto</small></a><a href="#zahlen"><span id="h2l">Monatsende</span><b id="h2">0 €</b><small id="h2s">nach offenen Posten</small></a><a href="#kategorien"><span>Belastung Netto</span><b id="h5">0 %</b><small id="h5s">deiner Kosten am Gehalt</small></a><a href="#prognose"><span>Übrig / Monat</span><b id="h3">0 €</b><small>nach Kosten und Sparen</small></a><a href="#abos"><span>Restschulden</span><b id="h4">0 €</b><small id="h4s">dein Anteil</small></a></div></header>
 <div class="lay"><div class="mc">
 <div class="empty" id="empty" hidden><p><b>Noch alles leer.</b> Trag unten Kontostand, Gehalt und Kosten ein – oder probier das Cockpit erst mit Beispielwerten aus.</p><button class="btn f" id="demo">Beispielwerte laden</button></div>
@@ -1797,7 +1791,7 @@ const tipType=t=>/Minus|fehl|Achtung|Aua|fress|überfällig|Vorsicht|teuer|zu ho
 (function(){document.body.insertAdjacentHTML('beforeend','<div class="vfade" aria-hidden="true"></div>');const f=document.querySelector('.vfade');const u=()=>f.classList.toggle('end',innerHeight+scrollY>=document.documentElement.scrollHeight-8);addEventListener('scroll',u,{passive:true});addEventListener('resize',u);setTimeout(u,500)})();
 
 let SEEN=-1;function pdot(){const d=$('#pdot');if(!d)return;const w=TIPS.filter(t=>tipType(t)[0]==='w').length;const open=$('#buddy').classList.contains('open');d.hidden=open||!w||SEEN===TIPS.length;d.textContent=w;d.title=w+(w===1?' Warnung':' Warnungen')}
-function buddy(){const nt=tips();if(nt.join('|')!==TIPS.join('|')){const cur=TIPS[tIdx%Math.max(1,TIPS.length)];TIPS=nt;const k=TIPS.indexOf(cur);tIdx=k>=0?k:0}showTip();pdot();welc()}
+function buddy(){const nt=tips();if(nt.join('|')!==TIPS.join('|')){const cur=TIPS[tIdx%Math.max(1,TIPS.length)];TIPS=nt;const k=TIPS.indexOf(cur);tIdx=k>=0?k:0}showTip();pdot()}
 $('#tnext').addEventListener('click',()=>{aiTip=null;tIdx=(tIdx+1)%Math.max(1,TIPS.length);const el=$('#tip');el.classList.add('sw');const b=$('#bpf');if(b&&!RM()){b.classList.remove('hop');void b.offsetWidth;b.classList.add('hop');setTimeout(()=>b.classList.remove('hop'),550)}setTimeout(()=>{showTip();el.classList.remove('sw')},170)});
 $('#bpf').addEventListener('click',()=>$('#tnext').click());
 
@@ -1891,8 +1885,6 @@ if(APP){const t=$('#task');if(t){t.hidden=true;t.parentNode.classList.add('one')
 
 /* Sichern/Laden leicht auffindbar */
 function goSave(paste){const d=$('#daten');if(!d)return;if(d.classList.contains('col'))d.querySelector('.ctg')?.click();d.scrollIntoView({behavior:RM()?'auto':'smooth',block:'center'});d.classList.remove('flash');void d.offsetWidth;d.classList.add('flash');if(paste)setTimeout(()=>$('#io').focus({preventScroll:true}),450)}
-$('#wload').addEventListener('click',()=>$('#imfi').click());$('#wpaste').addEventListener('click',()=>goSave(true));
-function welc(){const w=$('#welc');if(w)w.hidden=!(APP&&(S.sample||!hasData(S)))}
 let clrArm=false;$('#clr').addEventListener('click',e=>{if(!clrArm){clrArm=true;e.target.textContent='Wirklich alles leeren?';setTimeout(()=>{clrArm=false;e.target.textContent='Alles leeren'},4000);return}clrArm=false;e.target.textContent='Alles leeren';snap();const keep={hz:S.hz,vx:S.vx};S={...EMPTY(),...keep};renderEd();renderBills();render();save();$('#iom').textContent='Geleert – „Rückgängig“ holt alles zurück.'});
 
 const setSt=(t,c)=>{const s=$('#st');s.textContent=t;s.className=c||'';s.title=t};
