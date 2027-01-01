@@ -989,6 +989,28 @@ html body .card>.hdc>.ctg{position:absolute!important;top:var(--ctg-top,0px);rig
 html body .datc{margin-top:22px}
 html body .datc .dr{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 html body .datc textarea{width:100%;min-height:110px}
+
+/* ===== Mobil/App: Logo oben mittig, Icons darunter, Überschriften einzeilig ===== */
+@media(max-width:640px){
+html body nav .in{position:relative;flex-direction:column!important;align-items:center!important;justify-content:center;height:auto!important;gap:8px!important;padding:10px 0 8px!important}
+html body nav .in>b{margin:0!important;font-size:18px}
+html body nav #st{position:absolute;top:14px;right:14px;margin:0}
+html body nav .lk{position:relative;width:100%;flex:none!important;justify-content:space-between!important;overflow:visible!important;gap:0!important;padding:0 10px!important;margin:0!important;box-sizing:border-box}
+html body nav .lk a{padding:9px 11px!important;justify-content:center}
+html body nav .lk a>span{display:none!important}
+html body .card>.hdc{flex-wrap:wrap!important;row-gap:8px;align-items:center}
+html body .card>.hdc>h2{flex:1 0 100%!important;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:19px!important;letter-spacing:-.015em;line-height:32px!important;margin:0!important}
+html body .card>.hdc{padding-right:44px!important}
+html body .card>.hdc>:not(h2):not(.ctg){margin-left:0!important}
+html body .card>.hdc>.ctg{top:0!important}
+}
+
+/* Einheitliche Abstände zwischen allen Boxen */
+:root{--gap:20px}
+html body .lay,html body .side,html body main .grid,html body main .kpi{gap:var(--gap)!important;row-gap:var(--gap)!important}
+html body .mc>:not([hidden])~:not([hidden]),html body .lay~.card{margin-top:var(--gap)!important}
+html body .mc>.grid>.card,html body .side>.card,html body .kpi>.card{margin:0!important}
+@media(max-width:640px){:root{--gap:16px}}
 </style>
 </head>
 <body>
